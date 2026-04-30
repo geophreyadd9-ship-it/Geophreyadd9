@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Addbrain with Geophrey – Building a Disciplined Generation. Life Coaching, Books, Courses, Media & Youth Movement across Tanzania & East Africa.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <title>Addbrain with Geophrey | Discipline Coach, Author & Media Brand</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter','Segoe UI',Roboto,Arial,sans-serif;background:#0a0a0a;color:#fff;line-height:1.5}
+        html{scroll-behavior:smooth}
+        #header-outer{position:fixed;top:0;left:0;width:280px;height:100vh;background:#000;z-index:1000;padding:40px 30px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;border-right:1px solid #222}
+        .logo-area{margin-bottom:50px}
+        .logo-area img{max-width:180px;height:auto}
+        .logo-area h2{color:#ff6600;font-size:1.8rem;margin-top:15px}
+        .nav-menu ul{list-style:none}
+        .nav-menu li{margin:20px 0}
+        .nav-menu a{color:#fff;text-decoration:none;font-size:1.1rem;font-weight:500;transition:color .2s}
+        .nav-menu a:hover{color:#ff6600}
+        #logoutBtn{cursor:pointer}
+        #main-content{margin-left:280px;background:#0a0a0a}
+        section{padding:80px 60px;border-bottom:1px solid #222}
+        .hero{background:linear-gradient(135deg,#0a0a0a,#1a1a1a 50%,#ff6600);min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:50px}
+        .hero-text{max-width:55%}
+        .hero h1{font-size:3.5rem;line-height:1.2;margin:20px 0}
+        .hero p:first-child{color:#ff6600;letter-spacing:2px;text-transform:uppercase}
+        .hero button{padding:14px 32px;border-radius:40px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:.2s;margin-right:15px}
+        .btn-primary{background:#ff6600;color:#fff;box-shadow:0 4px 12px rgba(255,102,0,.3)}
+        .btn-secondary{background:0 0;border:2px solid #fff;color:#fff}
+        .btn-primary:hover,.btn-secondary:hover{transform:scale(1.02);filter:brightness(1.1)}
+        .hero img{width:300px;border-radius:20px;box-shadow:0 20px 30px rgba(0,0,0,.5)}
+        .about{display:flex;gap:50px;align-items:center;background:#0f0f0f}
+        .about img{width:220px;border-radius:20px}
+        .about h2{color:#ff6600;font-size:2.5rem;margin-bottom:20px}
+        .about p{font-size:1.1rem;line-height:1.6;color:#ddd}
+        .cards{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;margin-top:40px}
+        .card{background:#111;padding:25px;border-radius:24px;width:300px;transition:.3s;text-align:center}
+        .card:hover{transform:translateY(-8px);box-shadow:0 15px 30px rgba(255,102,0,.25)}
+        .card img{width:100%;height:260px;object-fit:contain;background:#0a0a0a;border-radius:16px}
+        .card h3{font-size:1.6rem;margin:18px 0 10px}
+        .card p{color:#bbb;margin-bottom:15px}
+        .card-btn{background:#ff6600;border:none;padding:10px 20px;border-radius:40px;color:#fff;font-weight:700;text-decoration:none;display:inline-block;transition:.2s;cursor:pointer}
+        .card-btn:hover{background:#ff5500;transform:scale(1.02)}
+        .locked-card{opacity:.7;filter:blur(1px);pointer-events:none}
+        .subscribe-banner{background:#ff6600;color:#000;padding:10px;border-radius:20px;cursor:pointer;font-weight:700;margin-top:10px}
+        .quote{background:#111;text-align:center;font-size:2rem;font-style:italic}
+        .testimonials h2,.products h2,.contact h2,.faq h2,.newsletter h2,.mpesa h2,.vision h2{color:#ff6600;font-size:2.2rem;text-align:center;margin-bottom:40px}
+        .testimonials p{color:#ccc}
+        .contact-buttons{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:50px}
+        .contact-btn{padding:12px 25px;border-radius:50px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:.2s}
+        .phone-btn{background:#2c3e50;color:#fff}
+        .whatsapp-btn{background:#25d366;color:#fff}
+        .email-btn{background:#555;color:#fff}
+        .contact-form-area{max-width:600px;margin:0 auto;background:#1e1e1e;padding:30px;border-radius:24px}
+        .form-group{margin-bottom:20px;text-align:left}
+        .form-group input,.form-group textarea{width:100%;padding:12px;border-radius:12px;border:none;background:#0a0a0a;color:#fff}
+        .faq-item{background:#111;margin-bottom:20px;border-radius:16px;padding:20px;cursor:pointer}
+        .faq-question{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem}
+        .faq-answer{display:none;margin-top:15px;color:#ccc;border-left:3px solid #ff6600;padding-left:15px}
+        .faq-item.active .faq-answer{display:block}
+        .newsletter-form{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;max-width:500px;margin:auto}
+        .newsletter-form input{flex:1;padding:14px 20px;border-radius:50px;border:none;background:#1e1e1e;color:#fff}
+        .newsletter-form button{background:#ff6600;border:none;padding:14px 28px;border-radius:50px;color:#fff;cursor:pointer}
+        .mpesa-info{background:#111;display:inline-block;padding:20px 40px;border-radius:24px;margin:20px auto;text-align:left}
+        .mpesa-btn{background:#2c3e50;display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:50px;text-decoration:none;color:#fff;font-weight:700;margin-top:20px}
+        footer{background:#000;text-align:center;padding:40px 20px;border-top:1px solid #222}
+        footer .footer-social a{color:#fff;font-size:1.5rem;margin:0 15px;transition:.2s;display:inline-block}
+        footer .footer-social a:hover{color:#ff6600;transform:translateY(-3px)}
+        footer p{color:#888;margin-top:20px}
+        footer a{color:#ff6600;text-decoration:none}
+        .back-to-top{position:fixed;bottom:30px;right:30px;background:#ff6600;border:none;border-radius:50%;width:50px;height:50px;color:#fff;font-size:26px;cursor:pointer;z-index:99}
+        .video-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:2000;justify-content:center;align-items:center}
+        .video-content{background:#111;padding:20px;border-radius:20px;width:90%;max-width:800px;border:1px solid #ff6600}
+        .video-content iframe{width:100%;height:400px;border-radius:12px}
+        .close-video{background:#ff6600;border:none;padding:8px 20px;border-radius:40px;margin-top:15px;cursor:pointer}
+        .spinner{display:none;text-align:center;margin:20px 0;color:#ff6600}
+        .spinner.show{display:block}
+        .login-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.96);z-index:3000;display:flex;justify-content:center;align-items:center;backdrop-filter:blur(8px)}
+        .login-container{background:#111;padding:40px;border-radius:30px;max-width:450px;width:90%;border:1px solid #ff6600;text-align:center}
+        .login-container input{width:100%;padding:14px;margin:10px 0;border-radius:40px;border:none;background:#1e1e1e;color:#fff}
+        .login-container button{background:#ff6600;border:none;padding:12px;border-radius:40px;color:#fff;width:100%;margin-top:10px;cursor:pointer}
+        .main-content{display:none}
+        .roadmap-timeline{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:30px}
+        .roadmap-step{background:#111;padding:20px;border-radius:20px;width:250px;border-left:4px solid #ff6600}
+        @media (max-width:768px){
+            #header-outer{width:100%;height:auto;position:relative;flex-direction:row;padding:15px;border-right:none;border-bottom:1px solid #222}
+            .logo-area{margin-bottom:0;display:flex;align-items:center;gap:15px}
+            .nav-menu ul{display:flex;flex-wrap:wrap;gap:15px}
+            #main-content{margin-left:0}
+            section{padding:50px 20px}
+            .hero{flex-direction:column;text-align:center}
+            .hero-text{max-width:100%}
+            .hero h1{font-size:2.5rem}
+            .about{flex-direction:column;text-align:center}
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-container">
+        <h2>Addbrain Members Area</h2>
+        <p>Login or Sign up to access courses & community</p>
+        <input type="text" id="loginName" placeholder="Your Name (for new account)">
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button id="doLoginBtn">Login</button>
+        <button id="showSignupBtn" style="background: transparent; border: 1px solid #ff6600;">Create New Account</button>
+        <p id="loginMessage" style="color:#ff6600; margin-top:10px"></p>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div class="main-content" id="mainContent">
+    <!-- HEADER -->
+    <div id="header-outer">
+        <div>
+            <div class="logo-area">
+                <!-- TODO: Weka picha yako ya logo (logo.png) -->
+                <img src="logo.png" alt="Addbrain Logo" style="max-width:150px">
+                <h2>Addbrain</h2>
+            </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div id="main-content">
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p>Action • Discipline • Direction</p>
+                <h1>Building a Disciplined Generation Across Tanzania & East Africa</h1>
+                <p>I’m Geophrey — Life Coach, Author & Speaker. Addbrain is not just a brand; it’s a media movement that equips young people to take control of their minds, habits, and future.</p>
+                <button class="btn-primary" id="exploreBtn">Explore Products</button>
+                <button class="btn-secondary" id="learnBtn">Learn More</button>
+            </div>
+            <!-- TODO: Weka picha yako ya hero (new.jpg) -->
+            <img src="new.jpg" alt="Geophrey speaking">
+        </section>
+
+        <!-- ABOUT ME (As Movement Leader) -->
+        <section id="about" class="about">
+            <!-- TODO: Weka picha yako (about.jpg) -->
+            <img src="about.jpg" alt="Geophrey">
+            <div>
+                <h2>About Me</h2>
+                <p>My name is <strong>Geophrey</strong>, founder of <strong>Addbrain</strong>. I’m a life coach, author, and public speaker on a mission to help young Africans break free from procrastination, build unshakable discipline, and design a life of direction.</p>
+                <p style="margin-top:15px;">Addbrain started as a one‑man message of hope; today it’s evolving into a <strong>tech‑powered media brand</strong> that delivers books, online courses, coaching programs, and free motivational content. My goal? To build the go‑to platform for mindset and personal development in Tanzania — and soon across East Africa.</p>
+                <p style="margin-top:15px;">When you join Addbrain, you’re not just buying a product. You’re joining a <strong>movement</strong> of young people who refuse to settle. Let’s build your legacy, one habit at a time.</p>
+            </div>
+        </section>
+
+        <!-- VISION & ROADMAP (New Section) -->
+        <section id="vision" class="vision">
+            <h2>Our Vision & Your Roadmap</h2>
+            <p style="text-align:center; max-width:700px; margin:0 auto 40px; color:#ccc;">Addbrain is a 10‑year movement. Here's the path we’re building — and you can grow with us.</p>
+            <div class="roadmap-timeline">
+                <div class="roadmap-step">
+                    <h3 style="color:#ff6600;">Year 1‑2</h3>
+                    <p>Build habits & skills. Daily videos, first ebook, early community of 5K‑15K engaged followers.</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3 style="color:#ff6600;">Year 3‑4</h3>
+                    <p>Launch structured coaching program, small seminars, and brand collaborations.</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3 style="color:#ff6600;">Year 5‑6</h3>
+                    <p>Official online academy, subscription model, and national recognition as a youth voice.</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3 style="color:#ff6600;">Year 7‑8</h3>
+                    <p>Annual Youth Summit, East Africa expansion, and a full media brand.</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3 style="color:#ff6600;">Year 9‑10</h3>
+                    <p>1M+ audience, coaching certification program, scholarship fund, and movement leader.</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:30px; color:#ff6600; font-weight:bold;">This is the future. And we’re just getting started.</p>
+        </section>
+
+        <!-- PRODUCTS (with future tease) -->
+        <section id="products" class="products">
+            <h2>What I Offer</h2>
+            <div class="cards">
+                <div class="card">
+                    <!-- TODO: Weka picha ya kitabu chako (book.jpg) -->
+                    <img src="book.jpg" alt="Book">
+                    <h3>My Book</h3>
+                    <p>The ultimate blueprint to conquer procrastination and build a legacy in your 20s – 10,000+ copies sold.</p>
+                    <!-- TODO: Badilisha link iende kwenye WhatsApp Community yako halisi -->
+                    <a href="https://chat.whatsapp.com/KIUNGO_CHA_WHATSAPP_COMMUNITY" target="_blank" class="card-btn">Get the Book Now</a>
+                </div>
+                <div class="card" id="courseCard">
+                    <img src="https://placehold.co/300x260?text=Coaching+Course" alt="Course">
+                    <h3>Online & Face‑to‑Face Coaching</h3>
+                    <p>Proven step‑by‑step mindset training. Pay and start your transformation today.</p>
+                    <div id="courseContent"></div>
+                </div>
+                <div class="card">
+                    <img src="https://placehold.co/300x260?text=Free+Media+Channel" alt="Videos">
+                    <h3>Watch Free Videos</h3>
+                    <p>Daily motivation, discipline challenges, and actionable content from the Addbrain media channel.</p>
+                    <button class="card-btn" id="watchFreeBtn">Watch Now</button>
+                </div>
+            </div>
+
+            <!-- Tease: Future Products -->
+            <div style="text-align:center; margin-top:50px;">
+                <h3 style="color:#ff6600; font-size:1.8rem;">Coming Soon</h3>
+                <div class="cards" style="margin-top:20px;">
+                    <div class="card" style="opacity:0.85;">
+                        <h3>Online Academy</h3>
+                        <p>Full learning platform with certifications – launching Year 5.</p>
+                    </div>
+                    <div class="card" style="opacity:0.85;">
+                        <h3>Coaching Certification</h3>
+                        <p>Become a certified Addbrain Coach – join the movement.</p>
+                    </div>
+                    <div class="card" style="opacity:0.85;">
+                        <h3>Media & Events</h3>
+                        <p>Youth Summits, podcasts, and a nationwide media presence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUOTE -->
+        <section class="quote">
+            <h2>"Discipline is choosing what you want most over what you want now."</h2>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+            <h2>What Clients Say</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center;">
+                <div style="background:#111; padding:20px; border-radius:20px; max-width:320px;">⭐⭐⭐⭐⭐ <p><em>"Geophrey didn't just motivate me – he gave me a system. My productivity doubled in 30 days."</em> – Janeth, Entrepreneur</p></div>
+                <div style="background:#111; padding:20px; border-radius:20px; max-width:320px;">⭐⭐⭐⭐⭐ <p><em>"The book is a must-read for anyone stuck in the cycle of tomorrow. Finally, I'm taking action."</em> – Jamie, Software Engineer</p></div>
+                <div style="background:#111; padding:20px; border-radius:20px; max-width:320px;">⭐⭐⭐⭐⭐ <p><em>"Join over 500+ students who already transformed their lives with Addbrain."</em></p></div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact">
+            <h2>Let's Connect</h2>
+            <div class="contact-buttons">
+                <a href="tel:0617814116" class="contact-btn phone-btn"><i class="fas fa-phone-alt"></i> Call Me</a>
+                <a href="https://wa.me/255617814116?text=Hello%20Geophrey%2C%20I%20visited%20your%20website" target="_blank" class="contact-btn whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a>
+                <a href="mailto:geophreyadd9@gmail.com" class="contact-btn email-btn"><i class="fas fa-envelope"></i> Send Email</a>
+            </div>
+            <div class="contact-form-area">
+                <h3>Send a Message</h3>
+                <!-- Fomu ya mawasiliano imeunganishwa na Formspree -->
+                <form id="contactForm" action="https://formspree.io/f/xdayqrzp" method="POST">
+                    <div class="form-group"><label>Your Name</label><input type="text" name="name" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
+                    <button type="submit" class="card-btn">Send Message</button>
+                    <p id="formStatus" style="margin-top:15px;"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item"><div class="faq-question">How can I buy your book? <span>+</span></div><div class="faq-answer">Click “Get the Book Now” – you’ll be taken to my WhatsApp community where you can place your order and get instant access.</div></div>
+                <div class="faq-item"><div class="faq-question">Do you offer one‑on‑one coaching? <span>+</span></div><div class="faq-answer">Yes! I provide personal coaching sessions via WhatsApp or phone call. Subscribe to the course first, then we schedule.</div></div>
+                <div class="faq-item"><div class="faq-question">Are the videos really free? <span>+</span></div><div class="faq-answer">Absolutely. All motivational videos are free on YouTube – no hidden fees.</div></div>
+                <div class="faq-item"><div class="faq-question">How does the course subscription work? <span>+</span></div><div class="faq-answer">Click “Subscribe Now” on the course card, follow the M‑Pesa payment instructions, and enter your transaction ID. Your access will be activated immediately (demo mode – real integration coming soon).</div></div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER (Sasa inatumia endpoint ile ile ya contact) -->
+        <section id="newsletter" class="newsletter">
+            <h2>Join Our Newsletter</h2>
+            <p>Get weekly discipline tips, mindset strategies, and exclusive offers straight to your inbox.</p>
+            <!-- ENDPOINT SAWA NA CONTACT FORM -->
+            <form class="newsletter-form" id="newsletterForm" action="https://formspree.io/f/xdayqrzp" method="POST">
+                <input type="email" name="email" placeholder="Your email address" required>
+                <!-- Kwa hiari, weka hii line ili kujua submission ni ya newsletter -->
+                <input type="hidden" name="form_type" value="newsletter">
+                <button type="submit">Subscribe →</button>
+            </form>
+            <p id="newsletterStatus" style="margin-top:15px; color:#ff6600;"></p>
+        </section>
+
+        <!-- M-PESA SECTION -->
+        <section class="mpesa">
+            <h2>💳 Lipa kwa M‑Pesa</h2>
+            <p>Pay for your book, course, or future academy right now via M‑Pesa.</p>
+            <div class="mpesa-info">
+                <p><strong>Paybill Number:</strong> 123456</p>
+                <p><strong>Account Number:</strong> Addbrain</p>
+                <p><strong>Amount:</strong> TSh 20,000 (Book) / TSh 50,000 (Course) / TSh 100,000 (Academy Pre‑order)</p>
+            </div>
+            <a href="https://www.mpesa.go.tz/" target="_blank" class="mpesa-btn"><i class="fas fa-money-bill-wave"></i> Lipa kwa M‑Pesa</a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-social">
+                <!-- TODO: Weka mitandao yako halisi -->
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/255617814116" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>Movement in the making. Join 5K+ young Africans taking charge of their lives. <br>
+                © 2026 Addbrain with Geophrey. All Rights Reserved. • <a href="javascript:void(0)" id="termsLink">Terms of Use</a></p>
+        </footer>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- TERMS MODAL -->
+    <div id="termsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:3000; justify-content:center; align-items:center;">
+        <div style="background:#111; max-width:650px; width:90%; padding:35px; border-radius:24px; border:1px solid #ff6600; max-height:80vh; overflow-y:auto;">
+            <h2 style="color:#ff6600; font-size:1.8rem; margin-bottom:20px;">Terms of Use</h2>
+            <div style="color:#ccc; line-height:1.7; font-size:0.95rem;">
+                <p><strong>Effective Date:</strong> April 29, 2026</p>
+                <p>Welcome to <strong>Addbrain with Geophrey</strong> (“Addbrain”, “we”, “us”, or “our”). By accessing or using our website, you agree to comply with and be bound by the following Terms of Use...</p>
+                <!-- Same terms text, keep as before -->
+                <p>... (full terms remain) ...</p>
+                <h3 style="color:#ff6600; margin:20px 0 10px;">8. Governing Law</h3>
+                <p>These Terms shall be governed by and construed in accordance with the laws of the United Republic of Tanzania.</p>
+                <p style="margin-top:25px;"><strong>Contact Us:</strong> For any questions regarding these Terms, please email <a href="mailto:geophrey@addbrain.com" style="color:#ff6600;">geophrey@addbrain.com</a>.</p>
+            </div>
+            <button onclick="closeTermsModal()" class="card-btn" style="margin-top:25px; background:#ff6600; width:auto;">Close</button>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-content">
+            <div id="spinner" class="spinner">⏳ Loading video, please wait...</div>
+            <!-- TODO: Badilisha YOUR_VIDEO_ID_HERE na ID ya video yako ya YouTube -->
+            <iframe id="youtubeIframe" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <br><button class="close-video" onclick="closeVideoModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // MEMBERSHIP & SUBSCRIPTION (localStorage + simulated payment)
+    let currentUser = null;
+    let isSubscribed = false;
+
+    function updateCourseCard() {
+        const courseDiv = document.getElementById('courseContent');
+        if (!courseDiv) return;
+        const parentCard = document.getElementById('courseCard');
+        if (isSubscribed) {
+            courseDiv.innerHTML = `<a href="https://wa.me/255617814116?text=Hello%20Geophrey%2C%20I%20am%20interested%20in%20your%20course." target="_blank" class="card-btn">Enroll Today</a>`;
+            parentCard.classList.remove('locked-card');
+        } else {
+            courseDiv.innerHTML = `<p style="color:#ff6600;">🔒 Subscription required for courses</p><div class="subscribe-banner" id="subscribeNowBtn">Subscribe Now (via M‑Pesa)</div>`;
+            parentCard.classList.add('locked-card');
+            const subBtn = document.getElementById('subscribeNowBtn');
+            if (subBtn) {
+                const newBtn = subBtn.cloneNode(true);
+                subBtn.parentNode.replaceChild(newBtn, subBtn);
+                newBtn.onclick = () => {
+                    if (!currentUser) {
+                        alert("⚠️ Please login or create an account first.");
+                        return;
+                    }
+                    let tid = prompt("💳 M‑Pesa Payment Required\n\nPaybill: 123456\nAccount: Addbrain\nAmount: TSh 50,000\n\nEnter Transaction ID to activate:");
+                    if (tid && tid.trim()) {
+                        alert(`✅ Subscription activated (Transaction: ${tid.trim()})`);
+                        isSubscribed = true;
+                        localStorage.setItem('addbrain_subscription', 'true');
+                        updateCourseCard();
+                    } else alert("❌ Subscription cancelled.");
+                };
+            }
+        }
+    }
+
+    function loadSession() {
+        const user = localStorage.getItem('addbrain_user');
+        const sub = localStorage.getItem('addbrain_subscription') === 'true';
+        if (user) {
+            currentUser = user;
+            isSubscribed = sub;
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            updateCourseCard();
+        } else {
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+        }
+    }
+
+    function doLogin(email, password) {
+        const e = email.trim();
+        const p = password.trim();
+        if (e && p) {
+            localStorage.setItem('addbrain_user', e);
+            if (!localStorage.getItem('addbrain_subscription')) localStorage.setItem('addbrain_subscription', 'false');
+            loadSession();
+        } else {
+            document.getElementById('loginMessage').innerText = 'Enter email and password (no spaces)';
+        }
+    }
+    function doSignup(name, email, password) {
+        const n = name.trim();
+        const e = email.trim();
+        const p = password.trim();
+        if (n && e && p) {
+            localStorage.setItem('addbrain_user', e);
+            localStorage.setItem('addbrain_subscription', 'false');
+            loadSession();
+        } else {
+            document.getElementById('loginMessage').innerText = 'Please fill all fields (name, email, password)';
+        }
+    }
+
+    document.getElementById('doLoginBtn').onclick = () => {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        doLogin(email, password);
+    };
+    document.getElementById('showSignupBtn').onclick = () => {
+        const name = document.getElementById('loginName').value;
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        doSignup(name, email, password);
+    };
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('addbrain_user');
+        localStorage.removeItem('addbrain_subscription');
+        loadSession();
+    });
+
+    document.getElementById('exploreBtn').addEventListener('click', () => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('learnBtn').addEventListener('click', () => alert('🔥 Addbrain philosophy: Action over perfection, discipline over motivation.'));
+
+    const watchBtn = document.getElementById('watchFreeBtn');
+    const videoModal = document.getElementById('videoModal');
+    const youtubeIframe = document.getElementById('youtubeIframe');
+    const spinner = document.getElementById('spinner');
+    // TODO: Badilisha na ID yako halisi ya video ya YouTube unayotaka kuonesha
+    const YOUR_YOUTUBE_VIDEO_ID = "YOUR_VIDEO_ID_HERE";
+    const YOUTUBE_URL = `https://www.youtube.com/embed/${YOUR_YOUTUBE_VIDEO_ID}?autoplay=1`;
+    function openVideoModal() {
+        if (YOUR_YOUTUBE_VIDEO_ID === "YOUR_VIDEO_ID_HERE") {
+            alert("⚠️ Please set your real YouTube video ID in the code.");
+            return;
+        }
+        videoModal.style.display = 'flex';
+        spinner.classList.add('show');
+        youtubeIframe.src = YOUTUBE_URL;
+        youtubeIframe.onload = () => spinner.classList.remove('show');
+    }
+    function closeVideoModal() { youtubeIframe.src = ''; videoModal.style.display = 'none'; }
+    watchBtn?.addEventListener('click', openVideoModal);
+    window.onclick = (event) => {
+        if (event.target === videoModal) closeVideoModal();
+        if (event.target === document.getElementById('termsModal')) closeTermsModal();
+    };
+    function openTermsModal() { document.getElementById('termsModal').style.display = 'flex'; }
+    function closeTermsModal() { document.getElementById('termsModal').style.display = 'none'; }
+    document.getElementById('termsLink')?.addEventListener('click', openTermsModal);
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            item.classList.toggle('active');
+            const span = item.querySelector('.faq-question span');
+            if (span) span.textContent = item.classList.contains('active') ? '−' : '+';
+        });
+    });
+
+    // Contact form submission (Formspree)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(contactForm);
+            try {
+                const res = await fetch(contactForm.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+                if (res.ok) { 
+                    formStatus.innerText = '✅ Message sent! Geophrey will reply soon.';
+                    formStatus.style.color = '#ff6600';
+                    contactForm.reset(); 
+                } else { 
+                    formStatus.innerText = '❌ Error sending. Please try again.'; 
+                }
+            } catch { 
+                formStatus.innerText = '❌ Network error. Check your connection.'; 
+            }
+        });
+    }
+    // Newsletter form submission (same endpoint)
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterStatus = document.getElementById('newsletterStatus');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(newsletterForm);
+            try {
+                const res = await fetch(newsletterForm.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+                if (res.ok) { 
+                    newsletterStatus.innerText = '✅ Subscribed! Check your inbox.'; 
+                    newsletterForm.reset(); 
+                } else { 
+                    newsletterStatus.innerText = '❌ Subscription failed.'; 
+                }
+            } catch { 
+                newsletterStatus.innerText = '❌ Network error.'; 
+            }
+        });
+    }
+
+    loadSession();
+</script>
+</body>
+</html>
